@@ -1,16 +1,22 @@
 #include "get_next_line.h"
 #include <stdio.h>
+#include <fcntl.h>
 
 int main(void)
 {
-    char *stash;
+    int fd;
+    char *line;
 
-    stash = ft_strjoin(NULL, "ABC\nDEF");
-    stash = update_stash(stash);
-    if (stash)
-        printf("New stash: [%s]\n", stash);
-    else
-        printf("New stash: NULL\n");
-    free(stash);
+    fd = open("text.txt", O_RDONLY);
+    if (fd == -1)
+        return (1);
+    line = get_next_line(fd);
+    while (line)
+    {
+        printf("%s", line);
+        free(line);
+        line = get_next_line(fd);
+    }
+    close(fd);
     return (0);
 }

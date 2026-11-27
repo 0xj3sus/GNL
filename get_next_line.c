@@ -1,6 +1,6 @@
 #include "get_next_line.h"
 
-char *read_to_stash(int fd, char *stash)
+static char *read_to_stash(int fd, char *stash)
 {
 	char *buffer;
 	ssize_t ret;
@@ -39,7 +39,7 @@ char *read_to_stash(int fd, char *stash)
 	return(stash);
 }
 
-char *update_stash(char *stash)
+static char *update_stash(char *stash)
 {
     char    *new_stash;
     size_t  i;
@@ -75,7 +75,7 @@ char *update_stash(char *stash)
     return (new_stash);
 }
 
-char *extract_line(char *stash)
+static char *extract_line(char *stash)
 {
 	char *line;
 	size_t i;
@@ -102,5 +102,27 @@ char *extract_line(char *stash)
 	return (line);
 }
 
+char *get_next_line(int fd)
+{
+    static char *stash;
+    char        *line;
 
-
+    if (fd < 0 || BUFFER_SIZE <= 0)
+    {
+        free(stash);
+        stash = NULL;
+        return (NULL);
+    }
+    stash = read_to_stash(fd, stash);
+    if (!stash)
+        return (NULL);
+    line = extract_line(stash);
+    if (!line)
+    {
+        free(stash);
+        stash = NULL;
+        return (NULL);
+    }
+    stash = update_stash(stash);
+    return (line);
+}
