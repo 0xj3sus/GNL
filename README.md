@@ -158,6 +158,7 @@ between calls before `read()` reaches EOF, and when reading a binary file
   strings)
 - C11 standard, section 6.2.4 (storage durations of objects)
 - Wikipedia: "File descriptor", "Static variable", "Data buffer"
+- https://myblog.0xj3sus.workers.dev/articles/linux-file-descriptors
 
 ### Use of AI
 
